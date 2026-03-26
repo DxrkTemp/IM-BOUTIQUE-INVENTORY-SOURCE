@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boutique Inventory Dashboard</title>
+
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+<div class="app">
+
+  <nav class="sidebar">
+    <h2 class="logo">Boutique</h2>
+    <button class="nav-btn active" onclick="showSection('products',this)">
+      <i class="fas fa-box"></i> Products
+    </button>
+    <button class="nav-btn" onclick="showSection('customers',this)">
+      <i class="fas fa-users"></i> Customers
+    </button>
+    <button class="nav-btn" onclick="showSection('sales',this)">
+      <i class="fas fa-cart-shopping"></i> Sales
+    </button>
+    <button class="nav-btn" onclick="showSection('reports',this)">
+      <i class="fas fa-chart-line"></i> Reports
+    </button>
+  </nav>
+
+  <div class="main">
+
+    <header class="topbar">
+      <h1>Dashboard</h1>
+      <div class="profile">
+        <i class="fas fa-user-circle"></i> Admin
+      </div>
+    </header>
+
+    <main class="content">
+
+      <div class="stats">
+        <div class="stat-card">
+          <h3>Total Products</h3>
+          <p id="totalProducts">0</p>
+        </div>
+        <div class="stat-card">
+          <h3>Total Customers</h3>
+          <p id="totalCustomers">0</p>
+        </div>
+        <div class="stat-card">
+          <h3>Total Sales</h3>
+          <p id="totalSales">0</p>
+        </div>
+        <div class="stat-card">
+          <h3>Total Revenue</h3>
+          <p id="totalRevenue">₱0</p>
+        </div>
+      </div>
+
+      <section id="products" class="page active">
+        <div class="card">
+          <h2>Add Product</h2>
+          <div class="form-row">
+            <input id="pid" placeholder="Product ID">
+            <input id="pname" placeholder="Product Name">
+            <input id="price" type="number" placeholder="Price">
+            <input id="stock" type="number" placeholder="Stock">
+            <button onclick="addProduct()">Add</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Products</h2>
+          <input id="productSearch" placeholder="Search product..." oninput="searchProducts()">
+          <table>
+            <thead>
+              <tr>
+                <th>Product ID</th><th>Product Name</th><th>Price</th><th>Stock</th><th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="product-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="customers" class="page">
+        <div class="card">
+          <h2>Add Customer</h2>
+          <div class="form-row">
+            <input id="cid" placeholder="Customer ID">
+            <input id="cname" placeholder="Customer Name">
+            <button onclick="addCustomer()">Add</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Customers</h2>
+          <input id="customerSearch" placeholder="Search customer..." oninput="searchCustomers()">
+          <table>
+            <thead>
+              <tr><th>Customer ID</th><th>Customer Name</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="customer-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="sales" class="page">
+        <div class="card">
+          <h2>Record Sale</h2>
+          <div class="form-row">
+            <input id="saleCid" placeholder="Customer ID">
+            <input id="salePid" placeholder="Product ID">
+            <input id="saleQty" type="number" min="1" placeholder="Quantity">
+            <button onclick="recordSale()">Sell</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Sales Records</h2>
+          <input id="salesSearch" placeholder="Search sale..." oninput="searchSales()">
+          <table>
+            <thead>
+              <tr><th>Customer</th><th>Product</th><th>Quantity</th><th>Total</th><th>Date</th></tr>
+            </thead>
+            <tbody id="sales-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="reports" class="page">
+        <div class="card">
+          <h2>Sales Report</h2>
+          <input id="reportSearch" placeholder="Search report..." oninput="searchReports()">
+          <table>
+            <thead>
+              <tr><th>Date</th><th>Total Sales</th><th>Revenue</th></tr>
+            </thead>
+            <tbody id="report-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <h2 id="modal-title"></h2>
+    <div id="modal-body"></div>
+    <div class="modal-actions">
+      <button id="modal-cancel">Cancel</button>
+      <button id="modal-confirm">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
